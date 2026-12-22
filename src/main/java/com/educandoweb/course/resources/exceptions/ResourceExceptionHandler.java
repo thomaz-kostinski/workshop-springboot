@@ -1,5 +1,6 @@
 package com.educandoweb.course.resources.exceptions;
 
+import com.educandoweb.course.services.exceptions.DataBaseException;
 import com.educandoweb.course.services.exceptions.ResourceNotFoundException;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,4 +28,13 @@ public class ResourceExceptionHandler {
 
   }
 
+  @ExceptionHandler(DataBaseException.class)
+  public ResponseEntity<StandardError> database(DataBaseException e, HttpServletRequest request) {
+    String error = "Database error";
+    HttpStatus status = HttpStatus.BAD_REQUEST;
+    StandardError err = new StandardError(Instant.now(), status.value(), error, e.getMessage(),
+        request.getRequestURI());
+    return ResponseEntity.status(status).body(err);
+
+  }
 }
